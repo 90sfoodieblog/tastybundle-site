@@ -348,3 +348,5 @@ footer.yr-foot .yr-payrow{margin:14px 0 0}
 .yr-crumb a:hover{text-decoration:underline}
 footer.yr-foot a{color:#fff}
 .yr-photo{object-fit:contain;background:#FAF6EE}
+
+.yr-art .yr-photo{flex:0 0 100%;min-width:100%}
