@@ -268,7 +268,9 @@
     var q = raw.trim().toLowerCase();
     var res = !q ? INDEX.slice() : INDEX.filter(function(it){
       var hay = (it.name + ' ' + it.maker + ' ' + it.brand + ' ' + it.parent + ' ' + it.aisleLabel + ' ' + it.origin + ' ' + it.hook).toLowerCase();
-      return q.split(/\s+/).every(function(tok){ return hay.indexOf(tok) !== -1; });
+      if(q.split(/\s+/).every(function(tok){ return hay.indexOf(tok) !== -1; })) return true;
+      var hayFlat = hay.replace(/\s+/g, '');
+      return hayFlat.indexOf(q.replace(/\s+/g, '')) !== -1;
     });
     searchResults.innerHTML = '';
     res.forEach(function(it){
