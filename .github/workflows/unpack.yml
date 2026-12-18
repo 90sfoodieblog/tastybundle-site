@@ -1,0 +1,20 @@
+name: unpack-site
+on:
+  push:
+    paths: ['tastybundle-part-a.zip']
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          unzip -o tastybundle-part-a.zip
+          cp -r dist/. .
+          rm -rf dist tastybundle-part-a.zip .github/workflows/unpack.yml
+          git config user.name "yumrare"
+          git config user.email "yumrare@users.noreply.github.com"
+          git add -A
+          git commit -m "TastyBundle site deploy" || echo "nothing to commit"
+          git push
